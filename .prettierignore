@@ -1,0 +1,13 @@
+pnpm-lock.yaml
+dist
+.wrangler
+coverage
+playwright-report
+test-results
+reference
+.claude
+CLAUDE.md
+PROMPTS.md
+docs/ARQUITECTURA.md
+docs/ARRANQUE.md
+docs/DECISIONES.md

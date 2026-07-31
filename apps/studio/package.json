@@ -1,0 +1,27 @@
+{
+  "name": "@leblanc/studio",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@leblanc/ai": "workspace:*",
+    "@leblanc/blocks": "workspace:*",
+    "@leblanc/core": "workspace:*",
+    "@leblanc/ui": "workspace:*",
+    "react": "^18",
+    "react-dom": "^18",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@vitejs/plugin-react": "^6.0.4",
+    "vite": "^8.1.5"
+  }
+}
