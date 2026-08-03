@@ -34,21 +34,29 @@ sobre el scaffold vacío. Sin lógica del editor todavía.
 
 **Entregables:**
 
-- `document/` — tipos `EditorDocument`, `Node`, `TokenSet`, `schemaVersion`.
-- `parser/` — `htmlToDocument(html)`: HTML arbitrario a árbol normalizado; lo
-  que no encaje en el modelo se conserva como nodo `raw` intacto.
-- `serializer/` — `documentToHtml(doc, { forExport })`: árbol a HTML;
-  `forExport: true` limpia atributos internos e inyecta el runtime de
-  animaciones.
-- `tokens/` — lectura y escritura de los tokens de marca sobre `:root`.
+- [x] `document/` — tipos `EditorDocument`, `Node`, `TokenSet`,
+      `schemaVersion`, `AIPatch`/`Asset` (D6), `body` (D7).
+- [x] `parser/` — `htmlToDocument(html)`: HTML arbitrario a árbol
+      normalizado (lista blanca D1+D4); lo que no encaje se conserva como
+      nodo `raw` intacto. `parseInlineFragment(html)` (D5), primitivo para
+      el `setText` de M2.
+- [x] `serializer/` — `documentToHtml(doc, { forExport })`: árbol a HTML,
+      con resolución de referencias `asset:{id}` (D6). `forExport` queda
+      como opción documentada; la inyección del runtime de animaciones se
+      deja para el exportador de M7 (ver D1-D7 en `docs/DECISIONES.md`).
+- [x] `tokens/` — lectura y escritura de los tokens de marca sobre `:root`.
 
 **Definition of Done:**
 
-- Tests de round-trip contra `reference/fixtures/` (mínimo 4: el HTML del
-  prototipo, una landing con `<details>`/`<table>`, una con SVG inline, una
-  con comentarios y `<script>`), comparando árboles normalizados, no strings.
-- Cobertura de `packages/core` > 85%.
-- `pnpm typecheck` y `pnpm test` en verde. Sin React en este hito.
+- [x] Tests de round-trip contra `reference/fixtures/` (6 fixtures: el
+      HTML del prototipo, una landing con `<details>`/`<table>`, una con
+      SVG inline, una con comentarios y `<script>`, y las dos de D7 —
+      atributos de `<body>` y `<style>` propio de la página), comparando
+      árboles normalizados, no strings.
+- [x] Cobertura de `packages/core` > 85% (branches 90.76%, statements
+      99.31%, funcs 100%, lines 99.23%).
+- [x] `pnpm typecheck`, `pnpm test` y `pnpm build` en verde. Sin React en
+      este hito.
 
 ---
 

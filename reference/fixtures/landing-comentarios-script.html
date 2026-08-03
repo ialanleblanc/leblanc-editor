@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landing con analítica</title>
+</head>
+<body>
+<!-- inicio: portada -->
+<section>
+  <div class="wrap">
+    <h1>Un titular claro</h1>
+    <p>Una frase de apoyo concreta.</p>
+  </div>
+</section>
+<!-- fin: portada -->
+
+<!-- inicio: contacto -->
+<section>
+  <div class="wrap">
+    <h2>Escríbenos</h2>
+    <p>Respondemos en menos de 24 horas.</p>
+  </div>
+</section>
+<!-- fin: contacto -->
+
+<script>
+  (function () {
+    var eventos = [];
+    function registrar(nombre) {
+      eventos.push({ nombre: nombre, ts: Date.now() });
+    }
+    registrar('vista_pagina');
+    window.addEventListener('scroll', function () {
+      registrar('scroll');
+    }, { once: true });
+  })();
+</script>
+</body>
+</html>

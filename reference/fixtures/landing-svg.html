@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicios con iconos</title>
+<style>
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.icon { width: 32px; height: 32px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M8 12l3 3 5-6"/>
+    </svg>
+    <span>Tu marca</span>
+  </div>
+</header>
+<section>
+  <div class="wrap">
+    <h2>Lo que hacemos</h2>
+    <div class="grid3">
+      <div class="card">
+        <svg viewBox="0 0 24 20" class="icon">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <path d="M2 14l6-5 5 4 3-2 6 5"/>
+        </svg>
+        <h3>Diseño</h3>
+        <p>Páginas a medida, listas para publicar.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 20" class="icon">
+          <path d="M12 3v14M8 6l4-3 4 3M8 14l4 3 4-3"/>
+        </svg>
+        <h3>Migración</h3>
+        <p>Movemos tu sitio sin perder posicionamiento.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 20" class="icon">
+          <rect x="3" y="6" width="18" height="8" rx="4"/>
+        </svg>
+        <h3>Mantenimiento</h3>
+        <p>Actualizaciones y soporte continuo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

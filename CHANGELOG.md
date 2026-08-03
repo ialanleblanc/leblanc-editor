@@ -8,6 +8,15 @@ versionado con [Changesets](https://github.com/changesets/changesets).
 
 ### Añadido
 
+- `packages/core`: modelo de documento (`document/`), parser HTML→árbol
+  (`parser/`), serializador árbol→HTML (`serializer/`) y lectura/escritura
+  de tokens de marca (`tokens/`), según D1-D7. Round-trip probado contra 6
+  fixtures de `reference/fixtures/` comparando árboles normalizados, sin
+  UI ni React todavía (M1).
+- `docs/DECISIONES.md`: D4 (lista blanca ampliada), D5 (edición de texto
+  enriquecido), D6 (`aiPatches`/`assets` en el documento, con referencia
+  `asset:{id}` en vez de bytes duplicados), D7 (atributos de `<body>` y
+  `<style>` propio de la página en `headExtras`).
 - `docs/DECISIONES.md`: D1 (modelo de documento y árbol de nodos), D2
   (comandos, historial y renderer incremental), D3 (round-trip de HTML sin
   pérdida).

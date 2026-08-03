@@ -37,3 +37,11 @@ hito donde se resolvió, no se borra la entrada.
   (o medir su tamaño para M8) hace falta decidir una herramienta de build
   (`tsup` u otra) — no antes, para no sobre-abstraer.
   _(2026-07-30, M0)_
+
+- **`Asset.data` pasa de base64 inline a URL externa cuando M6 elija el
+  adaptador de almacenamiento (R2/D1/otra).** D6 (`docs/DECISIONES.md`)
+  fija `Asset.data` como data URL base64 para no depender de
+  infraestructura que todavía no existe; el tipo no cambia (`data` sigue
+  siendo `string`, válido como `src` en ambos casos), solo qué produce el
+  flujo de subida. Revisar en M6 junto con la elección de almacenamiento.
+  _(2026-08-01, M1)_
