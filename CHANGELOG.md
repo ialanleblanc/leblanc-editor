@@ -8,6 +8,13 @@ versionado con [Changesets](https://github.com/changesets/changesets).
 
 ### Añadido
 
+- `packages/core`: el lienzo vivo (M2) — `renderer/` (proyección
+  incremental al iframe con `data-node`, sin re-render completo),
+  `commands/` (`setText`, `setAttribute`, `setStyle`, `insertNode`,
+  `removeNode`, `moveNode`, `replaceSubtree` sobre `document/tree.ts`, más
+  `createHistory` con coalescing) y `selection/` (`hitTest`/`getRect`).
+  `serializer/documentToHtml` ahora reutiliza `serializer/buildDom.ts`
+  (sin cambios de comportamiento, mismos tests de M1 en verde).
 - `packages/core`: modelo de documento (`document/`), parser HTML→árbol
   (`parser/`), serializador árbol→HTML (`serializer/`) y lectura/escritura
   de tokens de marca (`tokens/`), según D1-D7. Round-trip probado contra 6

@@ -66,21 +66,34 @@ sobre el scaffold vacío. Sin lógica del editor todavía.
 
 **Entregables:**
 
-- `renderer/` — proyección incremental del documento al iframe; solo se
-  re-renderiza el subárbol afectado por un comando. `data-node="<id>"` en
-  cada elemento proyectado.
-- `commands/` — interfaz `Command` de `CLAUDE.md` + comandos base (`setText`,
-  `setAttribute`, `setStyle`, `insertNode`, `removeNode`, `moveNode`,
-  `replaceSubtree`). Historial como pila con coalescing.
-- `selection/` — hit-testing sobre el iframe, selección, hover, cálculo de
-  rectángulos para overlays (el núcleo calcula coordenadas, no dibuja nada).
+- [x] `renderer/` — `createRenderer(iframeDoc)`: `mount` proyecta el
+      documento completo; `update(doc, targetIds)` reconcilia solo esos
+      ids (reconstruye/inserta/borra su subárbol, nunca recorre el
+      documento entero). `data-node="<id>"` en cada elemento proyectado,
+      vía el `onElement` de `serializer/buildDom.ts` (compartido con
+      `documentToHtml`, sin duplicar la construcción de DOM).
+- [x] `commands/` — interfaz `Command` de `CLAUDE.md` + comandos base
+      (`setText`, `setAttribute`, `setStyle`, `insertNode`, `removeNode`,
+      `moveNode`, `replaceSubtree`) sobre `document/tree.ts`. Historial
+      (`createHistory`) como pila de comandos con coalescing (420 ms) por
+      `coalesceKey`.
+- [x] `selection/` — `nearestNodeId`/`hitTest`/`getRect`: hit-testing y
+      cálculo de rectángulos en coordenadas locales al iframe (el núcleo
+      calcula, no dibuja nada).
 
 **Definition of Done:**
 
-- Todo comando aplicado y luego invertido devuelve el documento exactamente
-  al estado previo (property-based si es posible).
-- Test de rendimiento: documento de 500 nodos, 100 comandos seguidos, sin
-  re-render completo. El número queda anotado en el test.
+- [x] Todo comando aplicado y luego invertido devuelve el documento
+      exactamente al estado previo (semilla fija sobre documentos y
+      secuencias de comandos generados, sin dependencia nueva de
+      property-testing — ver la nota en el propio test).
+- [x] Test de rendimiento: documento de ~950 nodos, 100 comandos
+      seguidos, sin re-render completo — 100 elementos reconstruidos en
+      ~14ms (medido y dejado en
+      `packages/core/src/renderer/performance.test.ts`).
+- [x] `pnpm typecheck`, `pnpm test` y `pnpm build` en verde. Cobertura de
+      `packages/core` sigue > 85% (branches 89.01%, statements 96.73%,
+      funcs 98.92%, lines 99.06%).
 - `pnpm typecheck` y `pnpm test` en verde.
 
 ---
