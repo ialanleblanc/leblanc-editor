@@ -14,6 +14,7 @@ const FIXTURES = [
   'landing-comentarios-script.html',
   'body-con-atributos.html',
   'head-con-estilos-propios.html',
+  'landing-animaciones-scroll.html',
 ];
 
 describe('round-trip: parsear → serializar → volver a parsear', () => {

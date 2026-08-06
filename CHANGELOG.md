@@ -6,6 +6,19 @@ versionado con [Changesets](https://github.com/changesets/changesets).
 
 ## [Sin publicar]
 
+### Corregido
+
+- `packages/core`: el lienzo ya no deja invisible el contenido de landings
+  importadas con animaciones de entrada por scroll (`opacity:0`/`transform`
+  reveladas por un `IntersectionObserver` que nunca corre en modo edición).
+  `renderer/neutralizeMotion.ts` fuerza a visible, solo en el DOM vivo del
+  iframe, los elementos ocultos que además declaran un mecanismo de
+  revelado (`transition`/`animation`/`animation-fill-mode` sobre
+  `opacity`/`transform`/`visibility`) — un `opacity:0` puesto a mano sin ese
+  mecanismo (p. ej. desde el control "Opacidad" del panel Estilo) se deja
+  intacto, y el atributo de escape `data-le-keep-hidden` fuerza a
+  mantenerlo oculto igualmente. No toca `doc` ni el HTML exportado.
+
 ### Añadido
 
 - `packages/core`: el lienzo vivo (M2) — `renderer/` (proyección

@@ -2,6 +2,7 @@ import type { EditorDocument, Node as EditorNode, NodeId } from '../document/typ
 import { findNode, findNodeWithLocation } from '../document/tree';
 import { DATA_NODE_ATTR } from '../document/constants';
 import { projectDocument, renderNode } from '../serializer/buildDom';
+import { neutralizeMotion } from './neutralizeMotion';
 
 export interface Renderer {
   /** Proyección completa inicial (D1: el iframe es una proyección, nunca la fuente de verdad). */
@@ -40,6 +41,7 @@ export function createRenderer(targetDocument: Document): Renderer {
   function mount(doc: EditorDocument): void {
     elementById.clear();
     projectDocument(targetDocument, doc, tag);
+    neutralizeMotion(targetDocument, targetDocument.body);
   }
 
   function update(doc: EditorDocument, targetIds: NodeId[]): void {
@@ -63,6 +65,7 @@ export function createRenderer(targetDocument: Document): Renderer {
       const nextSibling = siblings[located.index + 1];
       const referenceEl = nextSibling ? (elementById.get(nextSibling.id) ?? null) : null;
       container.insertBefore(fresh, referenceEl);
+      if (fresh.nodeType === fresh.ELEMENT_NODE) neutralizeMotion(targetDocument, fresh as Element);
     });
   }
 

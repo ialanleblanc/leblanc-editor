@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landing con animaciones de scroll</title>
+<style>
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .badge {
+    opacity: 0;
+    animation: aparecer .8s ease both;
+    animation-fill-mode: both;
+    animation-play-state: paused;
+  }
+  .badge.is-visible {
+    animation-play-state: running;
+  }
+  @keyframes aparecer {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .marca-agua {
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<!-- inicio: portada -->
+<section class="reveal">
+  <div class="wrap">
+    <h1>Un titular claro</h1>
+    <p>Una frase de apoyo concreta.</p>
+    <a href="#contacto" style="opacity:0;transform:translateY(10px);transition:opacity .5s ease">Empezar ahora</a>
+  </div>
+</section>
+<!-- fin: portada -->
+
+<!-- inicio: insignia -->
+<section>
+  <span class="badge">Nuevo</span>
+  <span class="marca-agua">confidencial</span>
+  <span class="reveal" data-le-keep-hidden>nota solo interna</span>
+</section>
+<!-- fin: insignia -->
+
+<script>
+  (function () {
+    var reveal = document.querySelectorAll('.reveal, .badge');
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    });
+    reveal.forEach(function (el) { observer.observe(el); });
+  })();
+</script>
+</body>
+</html>
